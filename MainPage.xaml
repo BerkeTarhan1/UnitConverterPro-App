@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UnitConverterPro.MainPage"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="25">
+
+            <!-- Title and Theme Toggle -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+                <Label 
+                    Text="Unit Converter Pro"
+                    FontSize="32"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    TextColor="{DynamicResource Primary}"
+                    Grid.Column="0"/>
+                
+                <Button 
+                    x:Name="ThemeToggleButton"
+                    Text="🌙"
+                    FontSize="24"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Clicked="OnThemeToggleClicked"
+                    Grid.Column="1"
+                    VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- Conversion Type Picker -->
+            <Frame 
+                BorderColor="{DynamicResource Primary}"
+                CornerRadius="10"
+                Padding="0"
+                HasShadow="True">
+                <VerticalStackLayout Padding="15" Spacing="10">
+                    <Label 
+                        Text="Conversion Type"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+                    <Picker 
+                        x:Name="ConversionTypePicker"
+                        Title="Select conversion type"
+                        SelectedIndexChanged="OnConversionTypeChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Length: Miles ↔ Kilometers</x:String>
+                                <x:String>Length: Feet ↔ Meters</x:String>
+                                <x:String>Temperature: Celsius ↔ Fahrenheit</x:String>
+                                <x:String>Weight: Pounds ↔ Kilograms</x:String>
+                                <x:String>Volume: Gallons ↔ Liters</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Input Section -->
+            <Frame 
+                BorderColor="{DynamicResource Primary}"
+                CornerRadius="10"
+                Padding="0"
+                HasShadow="True">
+                <VerticalStackLayout Padding="15" Spacing="10">
+                    <Label 
+                        x:Name="InputLabel"
+                        Text="Enter value"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+                    <Entry 
+                        x:Name="InputEntry"
+                        Placeholder="0"
+                        Keyboard="Numeric"
+                        TextChanged="OnInputChanged"
+                        FontSize="18"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Convert Button -->
+            <Button 
+                x:Name="ConvertButton"
+                Text="Convert"
+                Clicked="OnConvertClicked"
+                FontSize="18"
+                FontAttributes="Bold"
+                HeightRequest="60"
+                CornerRadius="10"
+                IsEnabled="False"/>
+
+            <!-- Swap Button -->
+            <Button 
+                x:Name="SwapButton"
+                Text="⇄ Swap Units"
+                Clicked="OnSwapClicked"
+                FontSize="16"
+                BackgroundColor="{DynamicResource Secondary}"
+                HeightRequest="50"
+                CornerRadius="10"
+                IsEnabled="False"/>
+
+            <!-- Result Section -->
+            <Frame 
+                x:Name="ResultFrame"
+                BorderColor="{DynamicResource Primary}"
+                CornerRadius="10"
+                Padding="0"
+                HasShadow="True"
+                IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="10">
+                    <Label 
+                        Text="Result"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+                    <Label 
+                        x:Name="ResultLabel"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource Primary}"/>
+                    <Label 
+                        x:Name="ConversionDetailsLabel"
+                        FontSize="14"
+                        TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Info Section -->
+            <Frame 
+                BackgroundColor="#F0F0F0"
+                BorderColor="Transparent"
+                CornerRadius="10"
+                Padding="15">
+                <Label 
+                    Text="💡 Tip: Select a conversion type and enter a value to get started!"
+                    FontSize="14"
+                    TextColor="#666"
+                    HorizontalTextAlignment="Center"/>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
